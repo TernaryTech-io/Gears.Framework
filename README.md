@@ -1,2 +1,0 @@
-# Gears.Framework
-
