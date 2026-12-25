@@ -1,6 +1,6 @@
-[submodule "src/Gears.Code"]
+[submodule "src/Code"]
 	path = src/Code
 	url = https://git.ternarytech.io/TernaryTech/Gears.Code.git
-[submodule "src/Gears.Data"]
+[submodule "src/Data"]
 	path = src/Data
 	url = https://git.ternarytech.io/TernaryTech/Gears.Data.git
