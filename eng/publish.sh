@@ -13,6 +13,7 @@
 # A provider is built against the Gears.Framework package already in the same feed: the latest release,
 # or for a branch build, the latest one from Gears.Framework's branch of the same name if that is newer.
 set -euo pipefail
+shopt -s inherit_errexit   # without it, a failure inside $(...) would not stop the script
 
 # .NET needs ICU, which some runner images leave out.
 ldconfig -p 2>/dev/null | grep libicuuc >/dev/null || export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=true
