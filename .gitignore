@@ -428,3 +428,9 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Packages built by eng/publish.sh
+/artifacts/
+
+# Each provider is its own repository
+/src/Providers/*/

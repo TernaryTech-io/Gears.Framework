@@ -1,78 +1,34 @@
 <Solution>
-  <Folder Name="/src/" />
-  <Folder Name="/src/Code/" />
-  <Folder Name="/src/Code/Core/">
-    <Project Path="src/Code/Core/Gears.Code.Core.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/Gears.Framework/Gears.Framework.csproj" />
   </Folder>
-  <Folder Name="/src/Code/docs/">
-    <File Path="src/Code/docs/Diagnostics.md" />
-    <File Path="src/Code/docs/Templates.md" />
+  <Folder Name="/tests/">
+    <Project Path="tests/Gears.Data.Code.Tests/Gears.Data.Code.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Cosmos.Tests/Gears.Data.Cosmos.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Csv.Tests/Gears.Data.Csv.Tests.csproj" />
+    <Project Path="tests/Gears.Data.DuckDb.Tests/Gears.Data.DuckDb.Tests.csproj" />
+    <Project Path="tests/Gears.Data.LiteDb.Tests/Gears.Data.LiteDb.Tests.csproj" />
+    <Project Path="tests/Gears.Data.MongoDb.Tests/Gears.Data.MongoDb.Tests.csproj" />
+    <Project Path="tests/Gears.Data.MsSql.Tests/Gears.Data.MsSql.Tests.csproj" />
+    <Project Path="tests/Gears.Data.MySql.Tests/Gears.Data.MySql.Tests.csproj" />
+    <Project Path="tests/Gears.Data.PgSql.Tests/Gears.Data.PgSql.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Query.Tests/Gears.Data.Query.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Snowflake.Tests/Gears.Data.Snowflake.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Spreadsheet.Tests/Gears.Data.Spreadsheet.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Sqlite.Tests/Gears.Data.Sqlite.Tests.csproj" />
+    <Project Path="tests/Gears.Code.Tests/Gears.Code.Tests.csproj" />
   </Folder>
-  <Folder Name="/src/Code/tests/">
-    <Project Path="src/Code/tests/Gears.Code.Core.Tests.csproj" />
-  </Folder>
-  <Folder Name="/src/Data/" />
-  <Folder Name="/src/Data/Core/">
-    <Project Path="src/Data/Core/Gears.Data.Core.csproj" />
-  </Folder>
-  <Folder Name="/src/Data/Providers/">
-    <Project Path="src/Data/Providers/Gears.Data.Cosmos/Gears.Data.Cosmos.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.Csv/Gears.Data.Csv.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.DuckDb/Gears.Data.DuckDb.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.LiteDb/Gears.Data.LiteDb.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.MongoDb/Gears.Data.MongoDb.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.MsSql/Gears.Data.MsSql.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.MySql/Gears.Data.MySql.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.PgSql/Gears.Data.PgSql.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.Snowflake/Gears.Data.Snowflake.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.Spreadsheet/Gears.Data.Spreadsheet.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.Sqlite/Gears.Data.Sqlite.csproj" />
-  </Folder>
-  <Folder Name="/src/Data/Tests/">
-    <Project Path="src/Data/tests/Gears.Data.Code.Tests/Gears.Data.Code.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Cosmos.Tests/Gears.Data.Cosmos.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Csv.Tests/Gears.Data.Csv.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.DuckDb.Tests/Gears.Data.DuckDb.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.LiteDb.Tests/Gears.Data.LiteDb.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.MongoDb.Tests/Gears.Data.MongoDb.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.MsSql.Tests/Gears.Data.MsSql.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.MySql.Tests/Gears.Data.MySql.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.PgSql.Tests/Gears.Data.PgSql.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Query.Tests/Gears.Data.Query.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Snowflake.Tests/Gears.Data.Snowflake.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Spreadsheet.Tests/Gears.Data.Spreadsheet.Tests.csproj" />
-    <Project Path="src/Data/tests/Gears.Data.Sqlite.Tests/Gears.Data.Sqlite.Tests.csproj" />
-  </Folder>
-  <Folder Name="/src/Data/Tests/Gears.Data.Tests.Shared/">
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Gears.Data.Tests.Shared.props" />
-  </Folder>
-  <Folder Name="/src/Data/Tests/Gears.Data.Tests.Shared/Infrastructure/">
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/ForwardOnlyStream.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/MemoryStorageProvider.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/PerfRecorder.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/ProviderTestHost.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/ServerTestHost.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/TestLog.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Infrastructure/TestServer.cs" />
-  </Folder>
-  <Folder Name="/src/Data/Tests/Gears.Data.Tests.Shared/Models/">
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Models/ExternalDocumentModels.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Models/ExternalTestModels.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Models/TestModels.cs" />
-  </Folder>
-  <Folder Name="/src/Data/Tests/Gears.Data.Tests.Shared/Suites/">
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/BuilderTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/DatabaseStorageTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/DataSourceTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/ExternalDocumentTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/ExternalRecordTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/FileCatalogTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/FileStoreTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/PathStorageTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/PerformanceTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/ProviderSuite.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/ProviderTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/RelationshipTestsBase.cs" />
-    <File Path="src/Data/tests/Gears.Data.Tests.Shared/Suites/StorageProviderTestsBase.cs" />
+  <Folder Name="/src/Providers/">
+    <Project Path="src/Providers/Gears.Data.Cosmos/Gears.Data.Cosmos.csproj" />
+    <Project Path="src/Providers/Gears.Data.Csv/Gears.Data.Csv.csproj" />
+    <Project Path="src/Providers/Gears.Data.DuckDb/Gears.Data.DuckDb.csproj" />
+    <Project Path="src/Providers/Gears.Data.LiteDb/Gears.Data.LiteDb.csproj" />
+    <Project Path="src/Providers/Gears.Data.MongoDb/Gears.Data.MongoDb.csproj" />
+    <Project Path="src/Providers/Gears.Data.MsSql/Gears.Data.MsSql.csproj" />
+    <Project Path="src/Providers/Gears.Data.MySql/Gears.Data.MySql.csproj" />
+    <Project Path="src/Providers/Gears.Data.PgSql/Gears.Data.PgSql.csproj" />
+    <Project Path="src/Providers/Gears.Data.Spreadsheet/Gears.Data.Spreadsheet.csproj" />
+    <Project Path="src/Providers/Gears.Data.Snowflake/Gears.Data.Snowflake.csproj" />
+    <Project Path="src/Providers/Gears.Data.Sqlite/Gears.Data.Sqlite.csproj" />
   </Folder>
 </Solution>

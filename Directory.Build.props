@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <VersionPrefix>0.1.0</VersionPrefix>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: missing XML comments. Public members are still expected to have them. -->
+    <NoWarn>$(NoWarn);1701;1702;1591</NoWarn>
+    <Authors>Jacob Dahlke</Authors>
+    <Company>Ternary Technology, LLC</Company>
+    <Description>A framework to simplify working with data from multiple sources, including files, databases and APIs.</Description>
+    <Copyright>Copyright 2026-present Ternary Technology, LLC</Copyright>
+    <ApplicationIcon>gears.ico</ApplicationIcon>
+    <PackageIcon>gears.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageLicenseExpression>MPL-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/TernaryTech-io/Gears.Framework</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/TernaryTech-io/Gears.Framework</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>gears;data;database;crud;low-code;code-generation</PackageTags>
+  </PropertyGroup>
+</Project>
