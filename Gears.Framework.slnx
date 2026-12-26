@@ -26,7 +26,7 @@
     <Project Path="src/Data/Providers/Gears.Data.PgSql/Gears.Data.PgSql.csproj" />
     <Project Path="src/Data/Providers/Gears.Data.Snowflake/Gears.Data.Snowflake.csproj" />
     <Project Path="src/Data/Providers/Gears.Data.Spreadsheet/Gears.Data.Spreadsheet.csproj" />
-    <Project Path="src/Data/Providers/Gears.Data.SqLite/Gears.Data.SqlLite.csproj" />
+    <Project Path="src/Data/Providers/Gears.Data.Sqlite/Gears.Data.Sqlite.csproj" />
   </Folder>
   <Folder Name="/src/Data/Tests/">
     <Project Path="src/Data/tests/Gears.Data.Code.Tests/Gears.Data.Code.Tests.csproj" />
