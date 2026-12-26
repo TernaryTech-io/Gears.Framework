@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RootNamespace>Gears.Data.Code.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="Gears.Data" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Gears.Framework\Gears.Framework.csproj" />
+    <!-- Every provider a library can be generated for, so generated code compiles against each. -->
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.Sqlite\Gears.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.MsSql\Gears.Data.MsSql.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.PgSql\Gears.Data.PgSql.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.MySql\Gears.Data.MySql.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.Snowflake\Gears.Data.Snowflake.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.Cosmos\Gears.Data.Cosmos.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.DuckDb\Gears.Data.DuckDb.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.MongoDb\Gears.Data.MongoDb.csproj" />
+    <ProjectReference Include="..\..\src\Providers\Gears.Data.LiteDb\Gears.Data.LiteDb.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

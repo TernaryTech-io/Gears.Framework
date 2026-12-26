@@ -1,0 +1,9 @@
+<Project>
+  <!-- The pipelines build each provider against a published Gears.Framework package (eng/publish.sh).
+       Without GearsFrameworkVersion, providers use the project in this repository. -->
+  <ItemGroup Condition="'$(GearsFrameworkVersion)' != '' And $(MSBuildProjectName.StartsWith('Gears.Data.')) And '$(IsPackable)' != 'false'">
+    <ProjectReference Remove="@(ProjectReference)" />
+    <PackageVersion Include="Gears.Framework" Version="$(GearsFrameworkVersion)" />
+    <PackageReference Include="Gears.Framework" />
+  </ItemGroup>
+</Project>
