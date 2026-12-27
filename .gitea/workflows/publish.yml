@@ -19,6 +19,6 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Build, pack and publish
-        run: bash eng/publish.sh gitea src/Gears.Framework/Gears.Framework.csproj
+        run: bash eng/publish.sh gitea src/Gears.Framework/Gears.Framework.csproj src/Gears.Testing/Gears.Testing.csproj
         env:
           PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
