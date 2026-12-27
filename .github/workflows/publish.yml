@@ -1,10 +1,10 @@
-# Publishes releases to nuget.org. Gitea's build of main tags each release (v0.2.0); when the tag is
+# Publishes releases to nuget.org. Gitea's build of main tags each release (v0.1.1); when the tag is
 # mirrored here, this publishes the same commit with the same version.
 name: Publish to nuget.org
 
 on:
   push:
-    tags: ['v*.*.0']
+    tags: ['v*.*.*']
   workflow_dispatch:      # to run a release again, choose its tag under "Use workflow from"
 
 permissions:
