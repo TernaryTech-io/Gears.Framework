@@ -6,8 +6,9 @@
 #
 # Versions
 #   gitea  The next version after the highest release in the feed (or VersionPrefix, if that is higher):
-#          main raises the minor (0.1.0 -> 0.2.0) and tags the commit v0.2.0; any other branch raises
-#          the patch and is a prerelease, numbered per branch (0.1.0 -> 0.1.1-feature-x.1, then .2).
+#          main raises the patch (0.1.0 -> 0.1.1) and tags the commit v0.1.1; any other branch is a
+#          prerelease of that version, numbered per branch (0.1.1-feature-x.1, then .2).
+#          For a new minor or major, raise VersionPrefix: 0.5.0 makes the next release 0.5.1.
 #   nuget  The version in the commit's tag, so nuget.org gets the same number as Gitea.
 #
 # A provider is built against the Gears.Framework package already in the same feed: the latest release,
@@ -58,6 +59,9 @@ versions() {
 
 releases() { grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || true; }
 
+# The highest version. sort -V alone puts 0.1.1-feature-x.1 after 0.1.1, but it puts 0.1.1~feature-x.1 before it.
+highest() { sed 's/-/~/' | sort -V | tail -n 1 | sed 's/~/-/'; }
+
 # The branch as a prerelease label: feature/My_Thing -> feature-my-thing. A label of only digits gets a
 # letter, since 007 isn't a valid one.
 label=$(tr '[:upper:]' '[:lower:]' <<<"${GITHUB_REF_NAME:-}" | sed -E 's/[^a-z0-9]+/-/g; s/^-+//' \
@@ -68,8 +72,9 @@ next_version() {
   published=$(versions "$id")
   prefix=$(dotnet msbuild "$project" -getProperty:VersionPrefix | tr -d '[:space:]')
   IFS=. read -r major minor patch < <(printf '%s\n' $published "$prefix" | releases | sort -V | tail -n 1)
-  if $release; then echo "$major.$((minor + 1)).0"; return; fi
-  next="$major.$minor.$((patch + 1))-$label"
+  next="$major.$minor.$((patch + 1))"
+  if $release; then echo "$next"; return; fi
+  next+="-$label"
   last=$(sed -nE "s/^$next\.([0-9]+)$/\1/p" <<<"$published" | sort -n | tail -n 1)
   echo "$next.$((${last:-0} + 1))"
 }
@@ -78,7 +83,7 @@ properties=(-p:ContinuousIntegrationBuild=true)
 if [ "$id" != Gears.Framework ]; then
   available=$(versions Gears.Framework)
   framework=$({ releases <<<"$available"
-    $release || grep -E "^[0-9.]+-$label\.[0-9]+$" <<<"$available" || true; } | sort -V | tail -n 1)
+    $release || grep -E "^[0-9.]+-$label\.[0-9]+$" <<<"$available" || true; } | highest)
   [ -n "$framework" ] || die "No Gears.Framework release$($release || echo " or $label build") is in the feed yet. Publish it first, then run this again."
   echo "Building against Gears.Framework $framework"
   properties+=("-p:GearsFrameworkVersion=$framework")
@@ -109,8 +114,8 @@ pack() {
 
 if [ "$target" = nuget ]; then
   git -C "$repo" merge-base --is-ancestor HEAD origin/main || die "This commit isn't on main."
-  version=$(git -C "$repo" tag --points-at HEAD | grep -E '^v[0-9]+\.[0-9]+\.0$' | sort -V | tail -n 1 || true)
-  [ -n "$version" ] || die "This commit has no release tag (v0.2.0). Gitea's main build adds it."
+  version=$(git -C "$repo" tag --points-at HEAD | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+  [ -n "$version" ] || die "This commit has no release tag (v0.1.1). Gitea's main build adds it."
   version=${version#v}
   pack "$version"
   # Pushes the .snupkg beside it too. A version that's already there is skipped, so this can be run again.
