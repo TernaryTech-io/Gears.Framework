@@ -1,9 +1,16 @@
-# Publishes every push to the organization's Gitea package feed. See eng/publish.sh for the versions.
+# Publishes every push to the organization's Gitea package feed. A release (main) then starts the providers'
+# builds, which publish at the same version. See eng/publish.sh.
 name: Publish to Gitea
 
 on:
   push:
     branches: ['**']
+  workflow_dispatch:      # a provider's change on main starts a release here
+
+# One at a time for each branch. Builds that wait are replaced by the latest, so several providers changed
+# at once make fewer releases.
+concurrency:
+  group: publish-${{ github.ref }}
 
 jobs:
   publish:
@@ -22,3 +29,4 @@ jobs:
         run: bash eng/publish.sh gitea src/Gears.Framework/Gears.Framework.csproj src/Gears.Testing/Gears.Testing.csproj
         env:
           PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
