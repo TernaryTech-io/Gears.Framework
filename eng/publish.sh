@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Builds, packs and publishes one project. Used by the workflows of Gears.Framework and of every provider.
 #
-#   eng/publish.sh gitea <project.csproj>   needs PACKAGES_TOKEN
-#   eng/publish.sh nuget <project.csproj>   needs NUGET_API_KEY
+#   eng/publish.sh gitea <project.csproj> [more.csproj...]   needs PACKAGES_TOKEN
+#   eng/publish.sh nuget <project.csproj> [more.csproj...]   needs NUGET_API_KEY
+#
+# The first project sets the version, and any others are published with it at the same one.
 #
 # Versions
 #   gitea  The next version after the highest release in the feed (or VersionPrefix, if that is higher):
@@ -23,7 +25,8 @@ die() { echo "::error::$*" >&2; exit 1; }
 
 target=${1:?usage: publish.sh gitea|nuget project.csproj}
 project=${2:?usage: publish.sh gitea|nuget project.csproj}
-[ -f "$project" ] || die "$project doesn't exist."
+others=("${@:3}")
+for file in "$project" "${others[@]}"; do [ -f "$file" ] || die "$file doesn't exist."; done
 root=$(cd "$(dirname "$0")/.." && pwd)
 repo=$(cd "$(dirname "$project")" && git rev-parse --show-toplevel)
 id=$(basename "$project" .csproj)
@@ -108,8 +111,11 @@ XML
 fi
 
 pack() {
+  local file
   rm -rf "$out"
-  dotnet pack "$project" -c Release -o "$out" "-p:Version=$1" "${properties[@]}"
+  for file in "$project" "${others[@]}"; do
+    dotnet pack "$file" -c Release -o "$out" "-p:Version=$1" "${properties[@]}"
+  done
 }
 
 if [ "$target" = nuget ]; then
@@ -119,7 +125,9 @@ if [ "$target" = nuget ]; then
   version=${version#v}
   pack "$version"
   # Pushes the .snupkg beside it too. A version that's already there is skipped, so this can be run again.
-  dotnet nuget push "$out/$id.$version.nupkg" --source "$source" --api-key "$key" --skip-duplicate
+  for file in "$project" "${others[@]}"; do
+    dotnet nuget push "$out/$(basename "$file" .csproj).$version.nupkg" --source "$source" --api-key "$key" --skip-duplicate
+  done
   echo "Published $id $version to nuget.org"
   exit
 fi
@@ -131,6 +139,13 @@ for attempt in 1 2 3 4 5; do
   if dotnet nuget push "$out/$id.$version.nupkg" --source "$source" --api-key "$key" --no-symbols --allow-insecure-connections; then
     dotnet nuget push "$out/$id.$version.snupkg" --source "$source" --api-key "$key" --allow-insecure-connections \
       || echo "::warning::The symbols for $id $version weren't published."
+    for file in "${others[@]}"; do
+      other=$(basename "$file" .csproj)
+      dotnet nuget push "$out/$other.$version.nupkg" --source "$source" --api-key "$key" --no-symbols --allow-insecure-connections \
+        || die "$id $version was published, but $other wasn't. Run this again to publish both at the next version."
+      dotnet nuget push "$out/$other.$version.snupkg" --source "$source" --api-key "$key" --allow-insecure-connections \
+        || echo "::warning::The symbols for $other $version weren't published."
+    done
     if $release; then
       git -C "$repo" tag "v$version"
       git -C "$repo" push origin "v$version"

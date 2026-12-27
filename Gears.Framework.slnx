@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Gears.Framework/Gears.Framework.csproj" />
+    <Project Path="src/Gears.Testing/Gears.Testing.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Gears.Data.Code.Tests/Gears.Data.Code.Tests.csproj" />

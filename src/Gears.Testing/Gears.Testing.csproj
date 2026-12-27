@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The tests every storage provider has to pass, for the providers outside this repository (the
+    connectors). Published with Gears.Framework, at its version. The sources stay with the
+    shared test sources, which this repository's own test projects compile in.
+  -->
+  <PropertyGroup>
+    <Description>xUnit tests for Gears storage providers: derive from StorageProviderTestsBase to check that a provider keeps the IStorageProvider contract.</Description>
+    <PackageTags>gears;testing;xunit;storage</PackageTags>
+    <IsTestProject>false</IsTestProject>
+    <ApplicationIcon />
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tests\Gears.Data.Tests.Shared\Suites\StorageProviderTestsBase.cs" Link="StorageProviderTestsBase.cs" />
+    <Compile Include="..\..\tests\Gears.Data.Tests.Shared\Infrastructure\ForwardOnlyStream.cs" Link="ForwardOnlyStream.cs" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gears.Framework\Gears.Framework.csproj" />
+    <PackageReference Include="xunit.v3.assert" />
+    <PackageReference Include="xunit.v3.extensibility.core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md;..\..\gears.png;..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+</Project>
