@@ -200,6 +200,18 @@ public class RecordLibraryTests
         Assert.Contains("[ReadOnlyAccess]", File("CrmDatabaseDb"));
     }
 
+    /// <summary>A spreadsheet's sheets: the framework's own API data source, whose client the application registers.</summary>
+    [Fact]
+    public void GeneratedExternalRecords_CompileForAnApi()
+    {
+        LoadProviderAssemblies();
+        var spec = Crm("CrmApi", DataSourceProvider.Api, readOnly: false);
+        Assert.Contains("public CrmDatabaseDb(ApiDataSourceOptions options, DatabaseSettings settings, ILogger logger) : base(options, settings, logger)",
+            CSharpGenerator.Generate(spec).GetValueOrThrow().Sources.Single(f => f.Path == "CrmDatabaseDb.g.cs").Content);
+        var result = CodeCompiler.Compile(spec);
+        Assert.True(result.Success, result.ToString());
+    }
+
     /// <summary>
     /// External records compile, are found and read and write an existing database's tables (its
     /// own names, keys and foreign key); a read-only data source refuses writes.
