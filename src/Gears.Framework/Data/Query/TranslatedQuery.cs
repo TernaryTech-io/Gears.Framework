@@ -38,7 +38,8 @@ public sealed class TranslatedQuery
     public QuerySummary? Summary { get; init; }
 
     /// <summary>
-    /// A joined query on a database that can't join (LiteDB): the collections to read, and the
+    /// A joined query on a database that can't join (LiteDB), or any query on
+    /// <see cref="QueryDialect.Memory"/>: the collections to read, and the
     /// query to run over their records with <see cref="MemoryQuery.Run(QueryModel, IReadOnlyCollection{QuerySource}, Func{string, IEnumerable{Func{string, object}}})"/>.
     /// <see langword="null"/> otherwise.
     /// </summary>
@@ -109,7 +110,23 @@ public static class QueryTranslator
             QueryDialect.MongoDb => MongoTranslator.Translate(resolved),
             QueryDialect.LiteDb when resolved.Joins.Count > 0 => LiteDbTranslator.Joined(resolved, query, sources),
             QueryDialect.LiteDb => LiteDbTranslator.Translate(resolved),
+            QueryDialect.Memory => Memory(resolved, query, sources),
             _ => SqlTranslator.Translate(resolved, dialect)
         };
     }
+
+    /// <summary>
+    /// A query on tables that are read whole: the text is the SQL it amounts to, to read rather
+    /// than to run, and <see cref="TranslatedQuery.Joined"/> is what to read and run over it.
+    /// </summary>
+    private static TranslatedQuery Memory(ResolvedQuery resolved, QueryModel query, IReadOnlyCollection<QuerySource> sources)
+        => new()
+        {
+            Dialect = QueryDialect.Memory,
+            Text = SqlTranslator.Translate(resolved, QueryDialect.DuckDb).Text,
+            Columns = resolved.Columns,
+            Joined = new JoinedReads(query, [.. sources],
+                [.. new[] { resolved.Source }.Concat(resolved.Joins.Select(j => j.Source)).DistinctBy(s => s.Name, StringComparer.OrdinalIgnoreCase)
+                    .Select(s => new JoinedRead(s.Name, s.StoredName))])
+        };
 }

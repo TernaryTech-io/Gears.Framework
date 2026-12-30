@@ -9,7 +9,8 @@
 [Flags]
 public enum DataSourceProvider
 {
-    /// <summary>An API-backed data source.</summary>
+    /// <summary>Tables behind an API, such as a spreadsheet's sheets (<see cref="Tables.ApiDataSource{TData, TRecord}"/>).</summary>
+    [GearsDataAssembly("Gears.Framework")]
     Api = 0,
     /// <summary>A file-backed data source.</summary>
     File = 1,

@@ -297,5 +297,10 @@ public enum QueryDialect
     /// <summary>Azure Cosmos DB for NoSQL.</summary>
     Cosmos,
     /// <summary>DuckDB SQL.</summary>
-    DuckDb
+    DuckDb,
+    /// <summary>
+    /// No database at all: a store that only hands over whole tables (a spreadsheet behind an API).
+    /// Each is read, and the query runs over its rows in memory (<see cref="TranslatedQuery.Joined"/>).
+    /// </summary>
+    Memory
 }

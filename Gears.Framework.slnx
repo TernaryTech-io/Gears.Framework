@@ -15,6 +15,7 @@
     <Project Path="tests/Gears.Data.PgSql.Tests/Gears.Data.PgSql.Tests.csproj" />
     <Project Path="tests/Gears.Data.Query.Tests/Gears.Data.Query.Tests.csproj" />
     <Project Path="tests/Gears.Data.Snowflake.Tests/Gears.Data.Snowflake.Tests.csproj" />
+    <Project Path="tests/Gears.Data.Tables.Tests/Gears.Data.Tables.Tests.csproj" />
     <Project Path="tests/Gears.Data.Spreadsheet.Tests/Gears.Data.Spreadsheet.Tests.csproj" />
     <Project Path="tests/Gears.Data.Sqlite.Tests/Gears.Data.Sqlite.Tests.csproj" />
     <Project Path="tests/Gears.Code.Tests/Gears.Code.Tests.csproj" />

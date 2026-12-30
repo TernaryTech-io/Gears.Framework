@@ -16,7 +16,9 @@ public static class DataSourceSpecExtensions
         string DataSourceBase,
         string ProviderBase,
         string Factory,
-        bool EntityFramework);
+        bool EntityFramework,
+        string? Options = null,
+        string Package = "");
 
     private static readonly Dictionary<DataSourceProvider, ProviderShape> Shapes = new()
     {
@@ -28,7 +30,9 @@ public static class DataSourceSpecExtensions
         [DataSourceProvider.Cosmos] = new("Gears.Data.Cosmos", "CosmosDataSource", "CosmosDataSourceProvider", "CosmosDataSourceFactory", true),
         [DataSourceProvider.DuckDb] = new("Gears.Data.DuckDb", "DuckDbDataSource", "DuckDbDataSourceProvider", "DuckDbDataSourceFactory", true),
         [DataSourceProvider.MongoDb] = new("Gears.Data.MongoDb", "MongoDbDataSource", "MongoDbDataProvider", "MongoDbDataSourceFactory", true),
-        [DataSourceProvider.LiteDb] = new("Gears.Data.LiteDb", "LiteDbDataSource", "LiteDbDataProvider", "LiteDbDataSourceFactory", false),
+        [DataSourceProvider.LiteDb] = new("Gears.Data.LiteDb", "LiteDbDataSource", "LiteDbDataProvider", "LiteDbDataSourceFactory", false, "LiteDbOptions"),
+        // Part of Gears.Framework: an API's own code is its client, which the application registers.
+        [DataSourceProvider.Api] = new("Gears.Data.Tables", "ApiDataSource", "ApiDataProvider", "ApiDataSourceFactory", false, "ApiDataSourceOptions", "Gears.Framework"),
     };
 
     /// <summary>The providers a model library can be generated for.</summary>
@@ -84,7 +88,7 @@ public static class DataSourceSpecExtensions
             }
             else
             {
-                c.HasParameter(Parameter("options", new CodeTypeRef("LiteDbOptions", shape.Namespace)))
+                c.HasParameter(Parameter("options", new CodeTypeRef(shape.Options!, shape.Namespace)))
                  .HasParameter(Parameter("settings", new CodeTypeRef(nameof(DatabaseSettings), "Gears.Data")))
                  .HasParameter(Parameter("logger", new CodeTypeRef("ILogger", "Microsoft.Extensions.Logging")))
                  .CallsBase("options", "settings", "logger");
@@ -101,7 +105,7 @@ public static class DataSourceSpecExtensions
             .CallsBase("logger", "factory"));
 
         assembly.AsRecordLibrary();
-        assembly.AddReferenceOnce(new CodeAssemblyReference(shape.Namespace));
+        assembly.AddReferenceOnce(new CodeAssemblyReference(shape.Package.Length > 0 ? shape.Package : shape.Namespace));
         assembly.AddReferenceOnce(new CodeAssemblyReference("Microsoft.Extensions.Logging.Abstractions"));
         if (shape.EntityFramework)
             assembly.AddReferenceOnce(new CodeAssemblyReference("Microsoft.EntityFrameworkCore"));
